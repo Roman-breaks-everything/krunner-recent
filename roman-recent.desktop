@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Service
+Name=Недавние программы
+Comment=«`» или «ё» — последние запущенные программы; «` tel» — с фильтром по названию
+Icon=document-open-recent
+X-KDE-ServiceTypes=Plasma/Runner
+X-KDE-PluginInfo-Name=roman_recent
+X-KDE-PluginInfo-Author=Roman
+X-KDE-PluginInfo-Version=1.0
+X-KDE-PluginInfo-License=MIT
+X-KDE-PluginInfo-EnabledByDefault=true
+X-Plasma-API=DBus
+X-Plasma-API-Minimum-Version=2.0
+X-Plasma-DBusRunner-Service=org.roman.RecentRunner
+X-Plasma-DBusRunner-Path=/runner
+X-Plasma-Request-Actions-Once=true
+X-Plasma-Runner-Min-Letter-Count=1
