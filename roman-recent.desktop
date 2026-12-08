@@ -1,7 +1,9 @@
 [Desktop Entry]
 Type=Service
-Name=Недавние программы
-Comment=«`» или «ё» — последние запущенные программы; «` tel» — с фильтром по названию
+Name=Recent Applications
+Name[ru]=Недавние программы
+Comment=Type ` (or ё) to list recently launched applications; ` tel filters by name
+Comment[ru]=«`» или «ё» — последние запущенные программы; «` tel» — с фильтром по названию
 Icon=document-open-recent
 X-KDE-ServiceTypes=Plasma/Runner
 X-KDE-PluginInfo-Name=roman_recent

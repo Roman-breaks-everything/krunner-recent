@@ -21,6 +21,22 @@ from dbus.mainloop.glib import DBusGMainLoop
 from gi.repository import GLib
 
 TRIGGERS = ("`", "ё")
+
+
+def ui_languages():
+    """Языки интерфейса по порядку предпочтения: из LANGUAGE, LC_ALL, LC_MESSAGES, LANG (как у gettext)."""
+    out = []
+    for var in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
+        for v in os.environ.get(var, "").split(":"):
+            v = v.split(".")[0].split("@")[0]
+            if v and v not in ("C", "POSIX"):
+                out += [v, v.split("_")[0]]
+    return list(dict.fromkeys(out))
+
+
+LANGS = ui_languages()
+# Подпись под каждой программой: по-русски на русской системе, иначе по-английски.
+SUBTEXT = "недавно запускали" if LANGS and LANGS[0].startswith("ru") else "recently used"
 LIMIT = 12
 DB = os.path.expanduser("~/.local/share/kactivitymanagerd/resources/database")
 IFACE = "org.kde.krunner1"
@@ -57,7 +73,7 @@ def desktop_entry(desktop_id):
             return None
         if e.get("NoDisplay", "false").lower() == "true" or e.get("Hidden", "false").lower() == "true":
             return None
-        name = e.get("Name[ru]") or e.get("Name") or desktop_id
+        name = next((e[f"Name[{l}]"] for l in LANGS if f"Name[{l}]" in e), None) or e.get("Name") or desktop_id
         return name, e.get("Icon", "application-x-executable"), path
     return None
 
@@ -109,7 +125,7 @@ class Runner(dbus.service.Object):
         res = []
         for i, (desktop_id, name, icon) in enumerate(apps[:LIMIT]):
             # Тип 100 — точное совпадение; релевантность убывает, чтобы KRunner сохранил порядок «свежие сверху».
-            res.append((desktop_id, name, icon, 100, 1.0 - i * 0.01, {"subtext": "недавно запускали"}))
+            res.append((desktop_id, name, icon, 100, 1.0 - i * 0.01, {"subtext": SUBTEXT}))
         return res
 
     @dbus.service.method(IFACE, out_signature="a(sss)")
