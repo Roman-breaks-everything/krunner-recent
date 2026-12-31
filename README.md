@@ -1,8 +1,8 @@
-# krunner-recent: recently launched apps in KRunner
+# krunner-recent: KRunner plugin for recently launched apps
 
 [Русская версия](README.ru.md)
 
-Type a backtick (`` ` ``) in KRunner, and the apps you launched last are at the top, newest first. Add a few letters to find one by name, without touching the mouse.
+A KRunner plugin for KDE Plasma 6. Type a backtick (`` ` ``) in KRunner, and the apps you launched last are at the top, newest first. Add a few letters to find one by name, without touching the mouse.
 
 - Uses Plasma's own list of recent apps and opens it read-only.
 - Installs for the current user, no root needed.
