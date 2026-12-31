@@ -2,16 +2,18 @@
 
 [Русская версия](README.ru.md)
 
-A KRunner plugin for KDE Plasma 6. Type a backtick (`` ` ``) and the first section lists your recent
-applications, newest first. `` ` tel `` keeps only those with "tel" in the name. On a Russian layout
-the same key, `ё`, works too.
+Type a backtick (`` ` ``) in KRunner, and the apps you launched last are at the top, newest first. Add a few letters to find one by name, without touching the mouse.
+
+- Uses Plasma's own list of recent apps and opens it read-only.
+- Installs for the current user, no root needed.
+- On a Russian layout the same key, `ё`, works too.
+
+**[Install](#install)** · KDE Plasma 6 · free, open source · English and Russian
 
 It is similar to how PowerToys Run and Command Palette on Windows show recent items right away.
 
-- English and Russian, following the system language.
-- No root needed: it installs for the current user.
-- The list comes from Plasma's own usage database (kactivitymanagerd), the same source as "Recent" in
-  the application menu. The database is opened read-only.
+The list comes from Plasma's own usage database (kactivitymanagerd), the same source as "Recent" in
+the application menu. The interface language follows the system.
 
 ## Install
 
